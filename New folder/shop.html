@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Luxe & Co — Premium Lifestyle</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+:root{
+  --bg: #0a0c14;
+  --card: #12151f;
+  --gold: #d4af37;
+  --gold-light: #e8d38a;
+  --txt: #eaeaf0;
+  --accent: #1a1f2e;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--txt);
+  overflow-x: hidden;
+}
+
+/* ==================== LOGIN PAGE ==================== */
+#loginPage {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #0a0c14, #1a1f2e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 1s ease;
+}
+
+.login-box {
+  background: rgba(18, 21, 31, 0.92);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 20px;
+  padding: 3rem 2.5rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.6);
+  text-align: center;
+}
+
+.login-box h1 {
+  color: var(--gold);
+  font-size: 2.4rem;
+  letter-spacing: 3px;
+  margin-bottom: 0.5rem;
+}
+
+.login-box p {
+  color: #888;
+  margin-bottom: 2rem;
+  font-size: 1.05rem;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.input-group i {
+  position: absolute;
+  left: 1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+  font-size: 1.1rem;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 1rem 1rem 1rem 3.2rem;
+  border: 1px solid #333;
+  background: #0e1320;
+  border-radius: 12px;
+  color: white;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+.login-box input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(212,175,55,0.15);
+}
+
+.login-btn {
+  width: 100%;
+  padding: 1.1rem;
+  background: linear-gradient(90deg, #d4af37, #e8d38a);
+  color: #0a0c14;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 1rem;
+}
+
+.login-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px -5px rgba(212,175,55,0.45);
+}
+
+/* ==================== 3D WELCOME ==================== */
+#welcome3D {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10,12,20,0.96);
+}
+
+#welcomeContainer { width: 100%; height: 100%; max-width: 800px; max-height: 520px; }
+
+/* ==================== MAIN SHOP ==================== */
+#mainContent { display: none; min-height: 100vh; }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.6rem 3rem;
+  background: rgba(18,21,31,0.97);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(212,175,55,0.2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+h1 {
+  font-size: 2.1rem;
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-weight: 700;
+}
+
+.cart-btn {
+  background: transparent;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  padding: 0.75rem 1.6rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s;
+}
+
+.cart-btn:hover {
+  background: var(--gold);
+  color: #0a0c14;
+  transform: scale(1.05);
+}
+
+/* Product Grid */
+.grid {
+  display: grid;
+  gap: 2.2rem;
+  padding: 3.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  max-width: 1480px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #222;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+.card:hover {
+  transform: translateY(-14px) scale(1.035);
+  border-color: var(--gold);
+  box-shadow: 0 25px 50px rgba(212,175,55,0.18);
+}
+
+.thumb {
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.card:hover .thumb { transform: scale(1.09); }
+
+.price {
+  color: var(--gold);
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin: 1.2rem 0 0.6rem;
+}
+
+/* ==================== MODALS (Professional Luxury Style) ==================== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.88);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 1rem;
+  animation: fadeIn 0.4s ease;
+}
+
+.sheet {
+  background: var(--card);
+  border: 1px solid rgba(212,175,55,0.35);
+  border-radius: 22px;
+  max-width: 620px;
+  width: 100%;
+  padding: 2.2rem;
+  max-height: 94vh;
+  overflow-y: auto;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.8rem;
+  background: none;
+  border: none;
+  font-size: 2.2rem;
+  color: #666;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.3s;
+}
+
+.close:hover { color: #fff; }
+
+.sheet h2 {
+  color: var(--gold);
+  font-size: 1.65rem;
+  margin-bottom: 1.2rem;
+  letter-spacing: 1px;
+}
+
+.list {
+  max-height: 260px;
+  overflow-y: auto;
+  margin: 1rem 0;
+  padding-right: 8px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.85rem 0;
+  border-bottom: 1px dashed rgba(212,175,55,0.2);
+  font-size: 1.02rem;
+}
+
+.total-line {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin: 1.2rem 0 0.5rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.input-group-modal {
+  margin-bottom: 1.1rem;
+}
+
+.input-group-modal label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+.input-group-modal input {
+  width: 100%;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid #333;
+  background: #0e1320;
+  border-radius: 12px;
+  color: white;
+  font-size: 1rem;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.btn {
+  flex: 1;
+  padding: 1.05rem;
+  background: var(--gold);
+  color: #0a0c14;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn:hover {
+  background: #fff;
+  transform: translateY(-3px);
+}
+
+.muted {
+  color: #777;
+  font-size: 0.95rem;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  color: #0a0c14;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-weight: 700;
+  box-shadow: 0 15px 35px rgba(212,175,55,0.4);
+  z-index: 9999;
+  animation: toastPop 0.4s ease;
+}
+
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+@keyframes toastPop { from {transform: translate(-50%, 30px); opacity:0;} to {transform: translate(-50%,0); opacity:1;} }
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+  <div class="login-box">
+    <h1>LUXE & CO</h1>
+    <p>Welcome back to luxury</p>
+    
+    <div class="input-group">
+      <i class="fas fa-envelope"></i>
+      <input type="email" id="email" placeholder="Email address" value="demo@luxe.co">
+    </div>
+    
+    <div class="input-group">
+      <i class="fas fa-lock"></i>
+      <input type="password" id="password" placeholder="Password" value="123456">
+    </div>
+
+    <button class="login-btn" id="loginBtn">Sign In</button>
+    <p style="margin-top:2rem; font-size:0.92rem; color:#555;">Demo credentials are pre-filled</p>
+  </div>
+</div>
+
+<!-- 3D WELCOME -->
+<div id="welcome3D">
+  <div id="welcomeContainer"></div>
+</div>
+
+<!-- MAIN SHOP -->
+<div id="mainContent">
+  <header>
+    <h1>LUXE & CO</h1>
+    <button class="cart-btn" id="cartBtn">
+      <i class="fas fa-shopping-bag"></i> Cart <span id="count" style="background:#d4af37;color:#0a0c14;padding:3px 10px;border-radius:50%;font-size:0.85rem;">0</span>
+    </button>
+  </header>
+
+  <section class="grid" id="products"></section>
+</div>
+
+<!-- ==================== CART MODAL ==================== -->
+<div class="modal" id="cartModal">
+  <div class="sheet">
+    <button class="close" id="cartClose">×</button>
+    <h2>Your Cart</h2>
+    
+    <div class="list" id="cartList"></div>
+    
+    <div class="total-line">
+      <span>Subtotal</span>
+      <span id="subtotal">$0</span>
+    </div>
+    
+    <div class="input-group-modal">
+      <label>Coupon Code</label>
+      <input type="text" id="coupon" placeholder="LUXE10" maxlength="8">
+    </div>
+    
+    <div style="text-align:right; margin-bottom:1rem;">
+      <button class="btn" id="applyCoupon" style="width:auto; padding:0.7rem 1.8rem; font-size:0.95rem;">Apply Coupon</button>
+    </div>
+    
+    <div class="total-line" style="border-top:2px solid rgba(212,175,55,0.3); padding-top:1rem;">
+      <span>Total</span>
+      <span id="total">$0</span>
+    </div>
+
+    <h2 style="margin-top:2rem;">Shipping Details</h2>
+    <div class="input-group-modal"><label>Full Name</label><input id="s_name"></div>
+    <div class="input-group-modal"><label>Street Address</label><input id="s_addr"></div>
+    <div class="grid2">
+      <div class="input-group-modal"><label>City</label><input id="s_city"></div>
+      <div class="input-group-modal"><label>Phone</label><input id="s_phone" type="tel"></div>
+    </div>
+
+    <h2 style="margin-top:2rem;">Payment (Demo)</h2>
+    <div class="input-group-modal"><label>Cardholder Name</label><input id="p_name"></div>
+    <div class="input-group-modal"><label>Card Number</label><input id="p_num" placeholder="4242 4242 4242 4242"></div>
+    <div class="grid2">
+      <div class="input-group-modal"><label>Expiry Date</label><input id="p_exp" placeholder="MM/YY"></div>
+      <div class="input-group-modal"><label>CVV</label><input id="p_cvv" maxlength="4"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="payBtn">Complete Purchase</button>
+    </div>
+    
+    <div class="muted" id="msg"></div>
+  </div>
+</div>
+
+<!-- ==================== RECEIPT MODAL ==================== -->
+<div class="modal" id="receiptModal">
+  <div class="sheet">
+    <button class="close" id="receiptClose">×</button>
+    <h2 style="text-align:center; color:var(--gold);">Thank You!</h2>
+    
+    <div class="list" id="receiptList"></div>
+    
+    <div class="total-line" style="margin-top:1rem;">
+      <span>Amount Paid</span>
+      <span id="paid" style="font-size:1.6rem;">$0</span>
+    </div>
+    
+    <div class="muted" style="margin-top:2rem; font-size:1.05rem;">
+      Your order has been confirmed.<br>
+      A receipt has been sent to your email.
+    </div>
+    
+    <div class="actions">
+      <button class="btn" id="doneBtn">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script>
+// ==================== VARIABLES ====================
+let cart = [];
+let discount = 0;
+const items = [
+  {name:"Matte Black Watch",price:890,img:"https://picsum.photos/seed/w/640/480",text:"Sapphire • Italian strap"},
+  {name:"Grain Leather Tote",price:1240,img:"https://picsum.photos/seed/b/640/480",text:"Full-grain • Fits 14” laptop"},
+  {name:"Silk Evening Scarf",price:320,img:"https://picsum.photos/seed/s/640/480",text:"100% silk • Hand-rolled"},
+  {name:"Minimal Titanium Ring",price:480,img:"https://picsum.photos/seed/r/640/480",text:"Brushed • Hypoallergenic"}
+];
+
+// ==================== LOGIN + 3D WELCOME ====================
+const loginPage = document.getElementById('loginPage');
+const welcome3D = document.getElementById('welcome3D');
+const mainContent = document.getElementById('mainContent');
+
+document.getElementById('loginBtn').addEventListener('click', () => {
+  loginPage.style.opacity = '0';
+  setTimeout(() => {
+    loginPage.style.display = 'none';
+    welcome3D.style.display = 'flex';
+    init3DWelcome();
+  }, 800);
+});
+
+let scene, camera, renderer, textMesh;
+function init3DWelcome() {
+  const container = document.getElementById('welcomeContainer');
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(45, container.clientWidth/container.clientHeight, 0.1, 1000);
+  renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setSize(container.clientWidth, container.clientHeight);
+  renderer.setPixelRatio(window.devicePixelRatio);
+  container.appendChild(renderer.domElement);
+
+  const ambient = new THREE.AmbientLight(0xffffff, 0.7);
+  scene.add(ambient);
+  const light = new THREE.PointLight(0xd4af37, 2.5, 100);
+  light.position.set(8, 12, 15);
+  scene.add(light);
+
+  const geometry = new THREE.TorusKnotGeometry(3.2, 1.1, 160, 32);
+  const material = new THREE.MeshPhongMaterial({
+    color: 0xd4af37,
+    emissive: 0x8c6f1f,
+    shininess: 120,
+    specular: 0xffffff
+  });
+  textMesh = new THREE.Mesh(geometry, material);
+  scene.add(textMesh);
+
+  // Particles
+  const pCount = 900;
+  const posArray = new Float32Array(pCount * 3);
+  for(let i = 0; i < pCount * 3; i++) posArray[i] = (Math.random()-0.5)*28;
+  const particlesGeo = new THREE.BufferGeometry();
+  particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+  const particlesMat = new THREE.PointsMaterial({size:0.07, color:0xe8d38a, transparent:true, opacity:0.7});
+  const particles = new THREE.Points(particlesGeo, particlesMat);
+  scene.add(particles);
+
+  camera.position.z = 16;
+
+  let t = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+    t += 0.016;
+    textMesh.rotation.y = t * 0.45;
+    textMesh.rotation.x = Math.sin(t*0.3)*0.15;
+    particles.rotation.y = t * 0.08;
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  setTimeout(() => {
+    welcome3D.style.opacity = '0';
+    setTimeout(() => {
+      welcome3D.style.display = 'none';
+      mainContent.style.display = 'block';
+      renderProducts();
+    }, 900);
+  }, 4600);
+}
+
+// ==================== PRODUCTS & CART ====================
+function renderProducts() {
+  const grid = document.getElementById('products');
+  grid.innerHTML = '';
+  items.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <img class="thumb" src="${p.img}">
+      <div style="padding:1.6rem 1.5rem;">
+        <h3 style="font-size:1.35rem;margin-bottom:0.5rem;">${p.name}</h3>
+        <p style="color:#888;font-size:0.95rem;">${p.text}</p>
+        <div class="price">$${p.price}</div>
+        <button class="btn" style="margin-top:1rem;width:100%;">Add to Cart</button>
+      </div>
+    `;
+    card.querySelector('.btn').onclick = () => {
+      cart.push(p);
+      document.getElementById('count').textContent = cart.length;
+      showToast(`${p.name} added to cart`);
+    };
+    grid.appendChild(card);
+  });
+}
+
+function showToast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2400);
+}
+
+// ==================== CART MODAL LOGIC ====================
+const cartModal = document.getElementById('cartModal');
+const receiptModal = document.getElementById('receiptModal');
+
+document.getElementById('cartBtn').onclick = () => {
+  const list = document.getElementById('cartList');
+  list.innerHTML = '';
+  let sum = 0;
+  cart.forEach(item => {
+    sum += item.price;
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = `<span>${item.name}</span><span>$${item.price}</span>`;
+    list.appendChild(row);
+  });
+  document.getElementById('subtotal').textContent = '$' + sum;
+  discount = 0;
+  document.getElementById('total').textContent = '$' + sum;
+  document.getElementById('msg').textContent = '';
+  cartModal.style.display = 'flex';
+};
+
+document.getElementById('cartClose').onclick = () => cartModal.style.display = 'none';
+cartModal.onclick = e => { if(e.target === cartModal) cartModal.style.display = 'none'; };
+
+document.getElementById('applyCoupon').onclick = () => {
+  const code = document.getElementById('coupon').value.trim().toUpperCase();
+  const sub = cart.reduce((a,b)=>a+b.price,0);
+  const msgEl = document.getElementById('msg');
+  if(code === "LUXE10"){
+    discount = Math.round(sub * 0.1);
+    document.getElementById('total').textContent = '$' + (sub - discount);
+    msgEl.style.color = '#d4af37';
+    msgEl.textContent = "✓ 10% discount applied";
+  } else {
+    msgEl.style.color = '#ff6666';
+    msgEl.textContent = "Invalid coupon code";
+  }
+};
+
+document.getElementById('payBtn').onclick = () => {
+  const fields = ['s_name','s_addr','s_city','s_phone','p_name','p_num','p_exp','p_cvv'];
+  const empty = fields.some(id => !document.getElementById(id).value.trim());
+  const msgEl = document.getElementById('msg');
+  
+  if(!cart.length){ msgEl.textContent = "Your cart is empty"; return; }
+  if(empty){ msgEl.textContent = "Please fill all fields"; return; }
+
+  msgEl.textContent = "Processing secure payment...";
+  document.getElementById('payBtn').disabled = true;
+
+  setTimeout(() => {
+    const total = cart.reduce((a,b)=>a+b.price,0) - discount;
+    
+    // Fill receipt
+    const rList = document.getElementById('receiptList');
+    rList.innerHTML = '';
+    cart.forEach(it => {
+      const r = document.createElement('div');
+      r.className = 'row';
+      r.innerHTML = `<span>${it.name}</span><span>$${it.price}</span>`;
+      rList.appendChild(r);
+    });
+    if(discount){
+      const discRow = document.createElement('div');
+      discRow.className = 'row';
+      discRow.innerHTML = `<span style="color:#d4af37">LUXE10 Discount</span><span style="color:#d4af37">-$${discount}</span>`;
+      rList.appendChild(discRow);
+    }
+
+    document.getElementById('paid').textContent = '$' + total;
+    
+    cartModal.style.display = 'none';
+    receiptModal.style.display = 'flex';
+    
+    cart = [];
+    document.getElementById('count').textContent = '0';
+    document.getElementById('payBtn').disabled = false;
+  }, 1400);
+};
+
+document.getElementById('receiptClose').onclick = () => receiptModal.style.display = 'none';
+document.getElementById('doneBtn').onclick = () => {
+  receiptModal.style.display = 'none';
+};
+
+// ==================== RESPONSIVE 3D ====================
+window.addEventListener('resize', () => {
+  if(renderer){
+    const container = document.getElementById('welcomeContainer');
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    camera.aspect = container.clientWidth / container.clientHeight;
+    camera.updateProjectionMatrix();
+  }
+});
+</script>
+</body>
+</html>

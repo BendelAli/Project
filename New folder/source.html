@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Guide Limited</title>
+    
+    <style>
+                
+        :root {
+            --slate: #0f172a;
+            --gold: #facc15;
+            --purple: #a855f7;
+        }
+        
+        * { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e2937 100%);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        
+        .title-font { font-family: 'Space Grotesk', sans-serif; }
+        
+        .glass {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(250, 204, 21, 0.2);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after { width: 100%; }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 25px 50px -12px rgb(168 85 247 / 0.4);
+        }
+        
+        .gold-glow {
+            box-shadow: 0 0 25px -5px rgb(250 204 21);
+        }
+        
+        .chat-bubble {
+            animation: bubblePop 0.4s ease;
+        }
+        
+        @keyframes bubblePop {
+            0% { transform: scale(0.6); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .section { display: none; }
+        .section.active { display: block; }
+        
+        .tail-container { max-width: 1280px; margin: 0 auto; }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+    <!-- LOGIN OVERLAY -->
+    <div id="login-overlay" class="fixed inset-0 bg-black/90 flex items-center justify-center z-50">
+        <div class="glass w-full max-w-md mx-4 rounded-3xl p-10 shadow-2xl">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center gap-3 mb-4">
+                    <i class="fa-solid fa-book-open text-5xl text-yellow-400"></i>
+                    <span class="title-font text-4xl font-bold tracking-tighter text-white">Study Guide</span>
+                </div>
+                <p class="text-purple-400 text-lg font-medium">Limited • Elite Academic Network</p>
+            </div>
+            
+            <h2 class="text-3xl font-semibold text-center mb-8 text-white">Welcome Back, Scholar</h2>
+            
+            <form id="login-form" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-2">Username / Email</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"></i>
+                        <input type="text" id="username" 
+                               class="w-full bg-slate-900 border border-slate-700 focus:border-yellow-400 rounded-2xl py-4 pl-12 pr-6 text-white placeholder-slate-500 focus:outline-none"
+                               placeholder="alex.rivera" required>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-2">Password</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"></i>
+                        <input type="password" id="password" 
+                               class="w-full bg-slate-900 border border-slate-700 focus:border-yellow-400 rounded-2xl py-4 pl-12 pr-6 text-white placeholder-slate-500 focus:outline-none"
+                               placeholder="••••••••" required>
+                    </div>
+                </div>
+                
+                <button type="submit"
+                        class="w-full bg-gradient-to-r from-yellow-400 to-purple-500 hover:from-yellow-300 hover:to-purple-400 text-slate-950 font-bold text-xl py-4 rounded-2xl flex items-center justify-center gap-3 shadow-lg shadow-purple-500/30">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    ENTER THE ACADEMY
+                </button>
+            </form>
+            
+            <div class="mt-6 text-center text-slate-400 text-sm">
+                Don't have an account? 
+                <span onclick="fakeRegister()" class="text-yellow-400 cursor-pointer hover:underline">Create elite profile</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP (hidden until login) -->
+    <div id="main-app" class="hidden">
+        
+        <!-- TOP NAV -->
+        <nav class="glass fixed top-0 left-0 right-0 z-50 border-b border-slate-700">
+            <div class="tail-container px-8 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <i class="fa-solid fa-graduation-cap text-3xl text-yellow-400"></i>
+                    <div>
+                        <span class="title-font text-3xl font-bold tracking-tighter text-white">Study Guide</span>
+                        <span class="text-xs text-purple-400 tracking-[3px] font-medium ml-1">LIMITED</span>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-8 text-sm font-medium">
+                    <a onclick="navigateTo('dashboard')" class="nav-link text-white cursor-pointer flex items-center gap-2">
+                        <i class="fa-solid fa-house"></i> DASHBOARD
+                    </a>
+                    <a onclick="navigateTo('materials')" class="nav-link text-white cursor-pointer flex items-center gap-2">
+                        <i class="fa-solid fa-book"></i> MATERIALS
+                    </a>
+                    <a onclick="navigateTo('videos')" class="nav-link text-white cursor-pointer flex items-center gap-2">
+                        <i class="fa-solid fa-youtube"></i> VIDEOS
+                    </a>
+                    <a onclick="navigateTo('teachers')" class="nav-link text-white cursor-pointer flex items-center gap-2">
+                        <i class="fa-solid fa-chalkboard-user"></i> TEACHERS
+                    </a>
+                    <a onclick="navigateTo('quizzes')" class="nav-link text-white cursor-pointer flex items-center gap-2">
+                        <i class="fa-solid fa-question-circle"></i> QUIZZES
+                    </a>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <div onclick="toggleChat()" 
+                         class="w-10 h-10 rounded-2xl bg-purple-500/20 hover:bg-purple-500/40 flex items-center justify-center text-purple-400 cursor-pointer hover:scale-110">
+                        <i class="fa-solid fa-robot text-xl"></i>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-800 rounded-3xl pl-3 pr-6 py-2 cursor-pointer" onclick="logout()">
+                        <div class="w-8 h-8 bg-gradient-to-br from-yellow-400 to-purple-500 rounded-2xl flex items-center justify-center text-slate-950 font-bold text-sm">AR</div>
+                        <div>
+                            <p class="text-xs text-slate-400">Alex Rivera</p>
+                            <p class="text-xs font-medium text-yellow-400 -mt-0.5">Level 42 Scholar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="pt-24 tail-container px-8">
+            
+            <!-- DASHBOARD SECTION -->
+            <section id="dashboard" class="section active">
+                <div class="mb-12">
+                    <h1 class="title-font text-6xl font-bold text-white tracking-tighter">Welcome To Study Guide.</h1>
+                    <p class="text-2xl text-slate-400 mt-2">Your academic journey continues. What will you master today?</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Progress Card -->
+                    <div class="glass rounded-3xl p-8 card-hover">
+                        <div class="flex justify-between">
+                            <div>
+                                <p class="text-slate-400 text-sm">CURRENT STREAK</p>
+                                <p class="text-7xl font-bold text-yellow-400 mt-2">17</p>
+                                <p class="text-emerald-400 text-sm mt-1">days 🔥</p>
+                            </div>
+                            <i class="fa-solid fa-fire text-8xl text-orange-500/30"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- XP Card -->
+                    <div class="glass rounded-3xl p-8 card-hover bg-gradient-to-br from-purple-500/10 to-transparent">
+                        <p class="text-slate-400 text-sm">ACADEMY XP</p>
+                        <div class="flex items-baseline gap-3 mt-4">
+                            <p class="text-7xl font-bold text-white">8,942</p>
+                            <p class="text-purple-400 text-2xl">XP</p>
+                        </div>
+                        <div class="h-2 bg-slate-700 rounded-full mt-8 overflow-hidden">
+                            <div class="h-full w-3/4 bg-gradient-to-r from-yellow-400 to-purple-500 rounded-full"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Daily Goal -->
+                    <div class="glass rounded-3xl p-8 card-hover">
+                        <p class="text-slate-400 text-sm mb-6">TODAY'S GOAL</p>
+                        <div class="flex gap-4 items-center">
+                            <div class="flex-1 h-3 bg-slate-700 rounded-full">
+                                <div class="h-full w-[65%] bg-emerald-400 rounded-full"></div>
+                            </div>
+                            <span class="font-mono text-emerald-400">65%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Start -->
+                <div class="mt-12">
+                    <h3 class="text-xl font-semibold text-slate-300 mb-6 flex items-center gap-3">
+                        <span class="h-px flex-1 bg-gradient-to-r from-transparent via-slate-700 to-transparent"></span>
+                        QUICK START
+                        <span class="h-px flex-1 bg-gradient-to-r from-transparent via-slate-700 to-transparent"></span>
+                    </h3>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div onclick="navigateTo('materials')" class="glass rounded-3xl p-6 text-center cursor-pointer card-hover">
+                            <i class="fa-solid fa-book text-4xl text-yellow-400 mb-4"></i>
+                            <p class="font-semibold">Browse Materials</p>
+                        </div>
+                        <div onclick="navigateTo('videos')" class="glass rounded-3xl p-6 text-center cursor-pointer card-hover">
+                            <i class="fa-solid fa-youtube text-4xl text-red-500 mb-4"></i>
+                            <p class="font-semibold">Watch Lectures</p>
+                        </div>
+                        <div onclick="navigateTo('quizzes')" class="glass rounded-3xl p-6 text-center cursor-pointer card-hover">
+                            <i class="fa-solid fa-brain text-4xl text-purple-400 mb-4"></i>
+                            <p class="font-semibold">Test Yourself</p>
+                        </div>
+                        <div onclick="navigateTo('teachers')" class="glass rounded-3xl p-6 text-center cursor-pointer card-hover">
+                            <i class="fa-solid fa-user-graduate text-4xl text-cyan-400 mb-4"></i>
+                            <p class="font-semibold">Meet Mentors</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STUDY MATERIALS SECTION -->
+            <section id="materials" class="section">
+                <h2 class="title-font text-5xl font-bold text-white mb-8">Study Materials</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Material Cards -->
+                    <div class="glass rounded-3xl overflow-hidden card-hover">
+                        <div class="h-52 bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center">
+                            <i class="fa-solid fa-square-root-variable text-8xl text-white/70"></i>
+                        </div>
+                        <div class="p-6">
+                            <span class="px-4 py-1 bg-yellow-400 text-slate-950 text-xs font-bold rounded-full">CALCULUS</span>
+                            <h4 class="mt-4 text-2xl font-semibold">Advanced Integration Techniques</h4>
+                            <p class="text-slate-400 text-sm mt-2 line-clamp-2">Master u-substitution, integration by parts, and improper integrals with 28 solved examples.</p>
+                            <div class="flex justify-between items-center mt-6">
+                                <span class="text-xs text-slate-500">42 pages • PDF</span>
+                                <button onclick="alert('Opening Calculus PDF... (demo)')" 
+                                        class="bg-yellow-400 hover:bg-amber-300 text-slate-950 px-6 py-2 rounded-2xl text-sm font-bold">DOWNLOAD</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass rounded-3xl overflow-hidden card-hover">
+                        <div class="h-52 bg-gradient-to-br from-emerald-600 to-teal-600 flex items-center justify-center">
+                            <i class="fa-solid fa-dna text-8xl text-white/70"></i>
+                        </div>
+                        <div class="p-6">
+                            <span class="px-4 py-1 bg-purple-500 text-white text-xs font-bold rounded-full">BIOLOGY</span>
+                            <h4 class="mt-4 text-2xl font-semibold">Molecular Genetics & CRISPR</h4>
+                            <p class="text-slate-400 text-sm mt-2 line-clamp-2">Complete guide to gene editing, transcription factors, and latest Nobel-winning research.</p>
+                            <div class="flex justify-between items-center mt-6">
+                                <span class="text-xs text-slate-500">18 pages • Interactive</span>
+                                <button onclick="alert('Opening Biology module... (demo)')" 
+                                        class="bg-yellow-400 hover:bg-amber-300 text-slate-950 px-6 py-2 rounded-2xl text-sm font-bold">OPEN</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass rounded-3xl overflow-hidden card-hover">
+                        <div class="h-52 bg-gradient-to-br from-rose-600 to-pink-600 flex items-center justify-center">
+                            <i class="fa-solid fa-landmark text-8xl text-white/70"></i>
+                        </div>
+                        <div class="p-6">
+                            <span class="px-4 py-1 bg-yellow-400 text-slate-950 text-xs font-bold rounded-full">HISTORY</span>
+                            <h4 class="mt-4 text-2xl font-semibold">The Silk Road 2.0</h4>
+                            <p class="text-slate-400 text-sm mt-2 line-clamp-2">Digital edition with interactive maps and 360° virtual tours of ancient trade routes.</p>
+                            <div class="flex justify-between items-center mt-6">
+                                <span class="text-xs text-slate-500">124 slides</span>
+                                <button onclick="alert('Opening History deck... (demo)')" 
+                                        class="bg-yellow-400 hover:bg-amber-300 text-slate-950 px-6 py-2 rounded-2xl text-sm font-bold">VIEW</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- YOUTUBE VIDEO GALLERY -->
+            <section id="videos" class="section">
+                <h2 class="title-font text-5xl font-bold text-white mb-8">Lecture Gallery</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div onclick="playVideo(0)" class="glass rounded-3xl overflow-hidden cursor-pointer card-hover">
+                        <img src="https://picsum.photos/id/1015/600/340" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex gap-2 text-xs">
+                                <span class="bg-red-500 px-3 py-1 rounded-full">YOUTUBE</span>
+                                <span class="text-slate-400">3Blue1Brown</span>
+                            </div>
+                            <h4 class="font-semibold mt-4">Essence of Linear Algebra</h4>
+                            <p class="text-slate-400 text-sm mt-1">Visual intuition for matrices and vector spaces</p>
+                        </div>
+                    </div>
+                    
+                    <div onclick="playVideo(1)" class="glass rounded-3xl overflow-hidden cursor-pointer card-hover">
+                        <img src="https://picsum.photos/id/201/600/340" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex gap-2 text-xs">
+                                <span class="bg-red-500 px-3 py-1 rounded-full">YOUTUBE</span>
+                                <span class="text-slate-400">MIT OCW</span>
+                            </div>
+                            <h4 class="font-semibold mt-4">Quantum Physics for Beginners</h4>
+                            <p class="text-slate-400 text-sm mt-1">Double-slit experiment explained visually</p>
+                        </div>
+                    </div>
+                    
+                    <div onclick="playVideo(2)" class="glass rounded-3xl overflow-hidden cursor-pointer card-hover">
+                        <img src="https://picsum.photos/id/870/600/340" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex gap-2 text-xs">
+                                <span class="bg-red-500 px-3 py-1 rounded-full">YOUTUBE</span>
+                                <span class="text-slate-400">Veritasium</span>
+                            </div>
+                            <h4 class="font-semibold mt-4">The Big Misconception About Gravity</h4>
+                            <p class="text-slate-400 text-sm mt-1">Why objects really fall</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TEACHER PROFILES -->
+            <section id="teachers" class="section">
+                <h2 class="title-font text-5xl font-bold text-white mb-8">Elite Faculty Staffs</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div class="glass rounded-3xl p-6 text-center card-hover">
+                        <img src="Peter-Higgs.jpg" class="w-32 h-32 mx-auto rounded-2xl object-cover border-4 border-yellow-400">
+                        <h4 class="mt-6 font-semibold text-xl">Prof. Peter-Higgs</h4>
+                        <p class="text-purple-400 text-sm">Theoretical Physics • Nobel Laureate 2023</p>
+                        <button onclick="alert('Connecting to Prof. Peter-Higgs office hours...')" 
+                                class="mt-8 w-full bg-white text-slate-900 py-3 rounded-2xl font-bold text-sm">BOOK SESSION</button>
+                    </div>
+                    <div class="glass rounded-3xl p-6 text-center card-hover">
+                        <img src="Prof Ian Maths.jfif" class="w-32 h-32 mx-auto rounded-2xl object-cover border-4 border-yellow-400">
+                        <h4 class="mt-6 font-semibold text-xl">Prof. Ian Stewart</h4>
+                        <p class="text-purple-400 text-sm">Mathematics • Fields Medalist</p>
+                        <button onclick="alert('Connecting to Prof. Ian Stewart...')" 
+                                class="mt-8 w-full bg-white text-slate-900 py-3 rounded-2xl font-bold text-sm">BOOK SESSION</button>
+                    </div>
+                    <div class="glass rounded-3xl p-6 text-center card-hover">
+                        <img src="Solomon H. Snyder.jpg" class="w-32 h-32 mx-auto rounded-2xl object-cover border-4 border-yellow-400">
+                        <h4 class="mt-6 font-semibold text-xl">Prof. Solomon H. Snyder</h4>
+                        <p class="text-purple-400 text-sm">Neuroscience • TED Speaker</p>
+                        <button onclick="alert('Connecting to Prof. Solomon H. Snyder...')" 
+                                class="mt-8 w-full bg-white text-slate-900 py-3 rounded-2xl font-bold text-sm">BOOK SESSION</button>
+                    </div>
+                    <div class="glass rounded-3xl p-6 text-center card-hover">
+                        <img src="john_tasioulas.jpg" class="w-32 h-32 mx-auto rounded-2xl object-cover border-4 border-yellow-400">
+                        <h4 class="mt-6 font-semibold text-xl">Prof. John Tasioulas</h4>
+                        <p class="text-purple-400 text-sm">AI Ethics • Stanford</p>
+                        <button onclick="alert('Connecting to Prof. John Tasioulas...')" 
+                                class="mt-8 w-full bg-white text-slate-900 py-3 rounded-2xl font-bold text-sm">BOOK SESSION</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- QUIZZES SECTION -->
+            <section id="quizzes" class="section">
+                <h2 class="title-font text-5xl font-bold text-white mb-8">Knowledge Arena</h2>
+                
+                <div id="quiz-container" class="max-w-2xl mx-auto glass rounded-3xl p-10">
+                    <div id="quiz-start" class="text-center">
+                        <i class="fa-solid fa-brain text-8xl text-purple-400 mb-8"></i>
+                        <h3 class="text-4xl font-semibold mb-4">Calculus Mastery Quiz</h3>
+                        <p class="text-slate-400 mb-10">15 questions • 25 minutes • Adaptive difficulty</p>
+                        <button onclick="startQuiz()" 
+                                class="bg-gradient-to-r from-yellow-400 to-purple-500 text-slate-950 font-bold text-2xl px-16 py-6 rounded-3xl shadow-xl shadow-purple-500/40">BEGIN CHALLENGE</button>
+                    </div>
+                    
+                    <div id="quiz-active" class="hidden">
+                        <div class="flex justify-between text-sm mb-6">
+                            <span id="question-counter" class="font-mono text-yellow-400">1 / 15</span>
+                            <span class="text-slate-400">Time left: <span id="timer" class="font-mono text-emerald-400">24:58</span></span>
+                        </div>
+                        
+                        <h4 id="question-text" class="text-2xl font-medium leading-tight mb-10"></h4>
+                        
+                        <div id="options" class="space-y-4"></div>
+                        
+                        <div class="mt-10 flex justify-end">
+                            <button onclick="nextQuestion()" 
+                                    class="px-10 py-4 bg-slate-700 hover:bg-slate-600 rounded-2xl font-medium">NEXT QUESTION →</button>
+                        </div>
+                    </div>
+                    
+                    <div id="quiz-result" class="hidden text-center py-12">
+                        <i class="fa-solid fa-trophy text-8xl text-yellow-400 mb-6"></i>
+                        <h3 class="text-5xl font-bold text-yellow-400 mb-2" id="score-text">92%</h3>
+                        <p class="text-slate-400 text-xl">You are now a Calculus Legend</p>
+                        <button onclick="restartQuiz()" 
+                                class="mt-10 bg-yellow-400 text-slate-950 px-12 py-4 rounded-3xl font-bold">TRY ANOTHER QUIZ</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- FLOATING AI CHATBOT -->
+    <div onclick="toggleChat()" 
+         class="fixed bottom-8 right-8 w-16 h-16 bg-gradient-to-br from-purple-500 to-yellow-400 rounded-3xl flex items-center justify-center shadow-2xl shadow-purple-500/50 cursor-pointer hover:scale-110 z-50">
+        <i class="fa-solid fa-robot text-4xl text-slate-950"></i>
+    </div>
+
+    <!-- CHAT WINDOW -->
+    <div id="chat-window" 
+         class="hidden fixed bottom-28 right-8 w-96 glass rounded-3xl shadow-2xl overflow-hidden z-50 border border-yellow-400/30">
+        
+        <div class="bg-gradient-to-r from-purple-600 to-yellow-400 px-6 py-4 flex items-center justify-between text-slate-950 font-bold">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-robot"></i>
+                <span>ACADEMIC AI • LUNA</span>
+            </div>
+            <i onclick="toggleChat()" class="fa-solid fa-xmark cursor-pointer text-xl"></i>
+        </div>
+        
+        <div id="chat-messages" class="h-96 p-6 overflow-y-auto space-y-6 text-sm bg-slate-950/70">
+            <!-- Messages added by JS -->
+        </div>
+        
+        <div class="p-4 border-t border-slate-700 bg-slate-900">
+            <div class="flex gap-3">
+                <input id="chat-input" type="text" 
+                       class="flex-1 bg-slate-800 border border-slate-600 focus:border-yellow-400 rounded-3xl px-6 py-4 text-white placeholder-slate-400 focus:outline-none"
+                       placeholder="Ask anything... e.g. explain integration by parts">
+                <button onclick="sendChatMessage()" 
+                        class="w-12 h-12 bg-yellow-400 text-slate-950 rounded-3xl flex items-center justify-center">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script run
+        function initializeTailwind() {
+            // Already configured via CDN
+        }
+        
+        // Navigation
+        function navigateTo(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(section).classList.add('active');
+        }
+        
+        // Login
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            
+            document.getElementById('login-overlay').classList.add('opacity-0', 'pointer-events-none');
+            
+            setTimeout(() => {
+                document.getElementById('main-app').classList.remove('hidden');
+                document.getElementById('login-overlay').style.display = 'none';
+                
+                // Welcome toast simulation
+                showToast(`Welcome back, ${username || 'Scholar'}!`);
+            }, 600);
+        });
+        
+        function fakeRegister() {
+            alert("Elite registration portal would open here.\n\nIn this demo we already have an account ready for you.");
+        }
+        
+        function logout() {
+            if (confirm("Return to the login portal?")) {
+                location.reload();
+            }
+        }
+        
+        // Toast
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = `fixed bottom-24 left-1/2 -translate-x-1/2 bg-slate-800 text-yellow-400 px-8 py-4 rounded-3xl shadow-2xl flex items-center gap-3 text-sm font-medium`;
+            toast.innerHTML = `<i class="fa-solid fa-check-circle text-emerald-400"></i> ${msg}`;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 500);
+            }, 2800);
+        }
+        
+        // Chatbot
+        let chatOpen = false;
+        
+        function toggleChat() {
+            const chatWin = document.getElementById('chat-window');
+            chatOpen = !chatOpen;
+            chatWin.classList.toggle('hidden', !chatOpen);
+            
+            if (chatOpen && document.getElementById('chat-messages').children.length === 0) {
+                addBotMessage("Hello, Alex. I'm Luna, your personal academic oracle. How may I illuminate your studies today?");
+            }
+        }
+        
+        function addBotMessage(text) {
+            const container = document.getElementById('chat-messages');
+            const bubble = document.createElement('div');
+            bubble.className = "chat-bubble max-w-[85%] bg-slate-800 rounded-3xl rounded-tl-none px-6 py-4";
+            bubble.innerHTML = `<span class="text-purple-300">Luna:</span> ${text}`;
+            container.appendChild(bubble);
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        function addUserMessage(text) {
+            const container = document.getElementById('chat-messages');
+            const bubble = document.createElement('div');
+            bubble.className = "chat-bubble max-w-[85%] ml-auto bg-gradient-to-r from-yellow-400 to-purple-500 text-slate-950 rounded-3xl rounded-tr-none px-6 py-4";
+            bubble.textContent = text;
+            container.appendChild(bubble);
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+            
+            addUserMessage(text);
+            input.value = '';
+            
+            // Simulate AI thinking
+            setTimeout(() => {
+                const responses = [
+                    "Excellent question. Here's a crystal-clear explanation...",
+                    "According to the latest research from MIT and Oxford...",
+                    "Let me break this down using visual intuition...",
+                    "Would you like me to generate a custom practice problem for this?"
+                ];
+                addBotMessage(responses[Math.floor(Math.random()*responses.length)]);
+            }, 850);
+        }
+        
+        // Simple Quiz Engine
+        let currentQuestion = 0;
+        let score = 0;
+        
+        const quizQuestions = [
+            {
+                q: "What is the derivative of sin(x)?",
+                options: ["cos(x)", "-sin(x)", "cos(x) + c", "1/cos(x)"],
+                correct: 0
+            },
+            {
+                q: "∫ x² dx = ?",
+                options: ["x³/3 + c", "2x + c", "x³ + c", "x²/2 + c"],
+                correct: 0
+            },
+            {
+                q: "The fundamental theorem of calculus links differentiation and...",
+                options: ["Integration", "Limits", "Series", "Matrices"],
+                correct: 0
+            }
+        ];
+        
+        function startQuiz() {
+            document.getElementById('quiz-start').classList.add('hidden');
+            document.getElementById('quiz-active').classList.remove('hidden');
+            currentQuestion = 0;
+            score = 0;
+            loadQuestion();
+        }
+        
+        function loadQuestion() {
+            const q = quizQuestions[currentQuestion];
+            document.getElementById('question-counter').textContent = `${currentQuestion + 1} / ${quizQuestions.length}`;
+            document.getElementById('question-text').textContent = q.q;
+            
+            const optsContainer = document.getElementById('options');
+            optsContainer.innerHTML = '';
+            
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left px-8 py-5 bg-slate-800 hover:bg-slate-700 rounded-2xl text-lg border border-transparent hover:border-yellow-400";
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    if (i === q.correct) score++;
+                    nextQuestion();
+                };
+                optsContainer.appendChild(btn);
+            });
+        }
+        
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion >= quizQuestions.length) {
+                showQuizResult();
+            } else {
+                loadQuestion();
+            }
+        }
+        
+        function showQuizResult() {
+            document.getElementById('quiz-active').classList.add('hidden');
+            const resultScreen = document.getElementById('quiz-result');
+            resultScreen.classList.remove('hidden');
+            
+            const percent = Math.round((score / quizQuestions.length) * 100);
+            document.getElementById('score-text').textContent = `${percent}%`;
+        }
+        
+        function restartQuiz() {
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-start').classList.remove('hidden');
+        }
+        
+        // Demo video player
+        function playVideo(n) {
+            const videos = [
+                "https://www.youtube.com/embed/3s7h2t7k4pU",
+                "https://www.youtube.com/embed/7z4n8q2z8zU",
+                "https://www.youtube.com/embed/Xf7d5b8x8zA"
+            ];
+            window.open(videos[n], '_blank');
+        }
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.metaKey && e.key === "k") {
+                e.preventDefault();
+                toggleChat();
+            }
+        });
+        
+        // Initialize everything
+        window.onload = function() {
+            initializeTailwind();
+            
+            // Demo: auto-focus username
+            setTimeout(() => {
+                if (!document.getElementById('main-app').classList.contains('hidden')) return;
+                document.getElementById('username').focus();
+            }, 1200);
+            
+            // Easter egg: press "G" for gold mode
+            let konami = '';
+            document.addEventListener('keypress', (e) => {
+                konami += e.key;
+                if (konami.includes('gold')) {
+                    document.body.style.background = 'linear-gradient(135deg, #1e2937 0%, #422006 100%)';
+                    konami = '';
+                    showToast('Golden Academic Mode Activated ✨');
+                }
+            });
+        };
+        
+        console.log('%cStudy Guide Limited – Cyber-Academic Edition loaded successfully. Built as Senior Full-Stack Demo.', 'color:#facc15; font-family:monospace; font-size:10px');
+    </script>
+</body>
+</html>
